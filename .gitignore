@@ -1,0 +1,10 @@
+node_modules/
+.DS_Store
+.env
+.env.*
+*.log
+
+# Lobby screenshots contain the current LAN address and join QR code.
+/evidence/lobby.jpg
+/evidence/room.jpg
+/evidence/*-preview.jpg

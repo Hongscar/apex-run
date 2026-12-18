@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>APEX RUN · 无线竞速</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:,">
+<script type="importmap">{"imports":{"three":"/three/build/three.module.js","three/addons/":"/three/examples/jsm/"}}</script>
+</head>
+<body>
+<canvas id="world"></canvas>
+<div id="lobby">
+<header>
+  <div class="logo"><svg viewBox="0 0 60 36"><path d="M0 34 29 2h13L14 34zM20 34 45 5l13 29H43l-3-8-7 8z"/></svg>APEX<span>RUN</span></div>
+  <div class="tools">
+    <span id="link"><i></i> 局域网在线</span>
+    <button id="audio" aria-label="音效" title="音效"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 8q4 4 0 8M19 5q7 7 0 14"/></svg></button>
+    <button id="settings" aria-label="设置" title="设置"><svg viewBox="0 0 24 24"><path d="M3 6h9m4 0h5M3 12h3m4 0h11M3 18h11m4 0h3"/><circle cx="14" cy="6" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="16" cy="18" r="2"/></svg></button>
+    <button id="full" title="全屏 (F)" aria-label="全屏"><svg viewBox="0 0 24 24"><path d="M9 4H4v5m0 6v5h5m6 0h5v-5m0-6V4h-5"/></svg></button>
+  </div>
+</header>
+<main>
+  <div class="tag"><b></b> <span id="circuit">SUNSET COAST</span> <em> / </em> <span id="distance">5.2 KM</span></div>
+  <h1 id="title">落日海岸</h1>
+  <div class="choice">
+    <button id="super" class="selected"><svg viewBox="0 0 64 28"><path d="m3 18 6-4 10-2 10-6h12l9 6 10 3 1 6h-6m-10 0H20m-10 0H3zM19 12h29M33 6l-2 6"/><circle cx="15" cy="21" r="5"/><circle cx="50" cy="21" r="5"/></svg>超级赛车</button>
+    <button id="kart"><svg viewBox="0 0 64 28"><circle cx="14" cy="21" r="5"/><circle cx="49" cy="20" r="6"/><path d="M9 22H3l4-7 15-3 7 7h5l7-9 12 2 3-7m-6 0h11M19 22h24m12-1h5v-4h-5M26 14l5-6m-4-2 8 5"/><circle cx="38" cy="6" r="4"/></svg>卡丁车</button>
+  </div>
+  <div class="tabs"><button id="solo" class="active">单人游戏</button><button id="multi">多人游戏</button></div>
+  <div id="tip">键盘驾驶　·　也可扫码连接手机</div>
+  <button id="start" class="primary">开始比赛 <span>❯❯</span></button>
+</main>
+<div id="model"><b></b><span>VELA 9</span></div>
+<aside>
+  <div id="roster"></div>
+  <div class="join">
+    <img id="qr" alt="扫码加入">
+    <div><strong>扫码加入</strong><span id="online">0 / 10</span><p>手机与电脑连接同一 Wi-Fi</p><button title="切换网卡" id="address"></button></div>
+  </div>
+</aside>
+<footer><kbd>W A S D</kbd> 驾驶 <kbd>Shift</kbd> 氮气 <kbd>空格</kbd> 漂移 <kbd>C</kbd> 视角 <kbd>Esc</kbd> 暂停</footer>
+</div>
+<canvas id="hud" hidden></canvas>
+<button hidden id="pause" title="暂停 / 设置">Ⅱ</button>
+<section id="menu" hidden>
+<div class="sheet">
+<div class="tag"><b></b> APEX RUN</div>
+<h2 id="heading">比赛设置</h2>
+<label>游戏音效<input id="vol" type="range" value="55"></label>
+<label>背景音乐<input id="music" type="range" value="18"></label>
+<label>画质<select id="quality"><option value="auto">自动调节</option><option value="high">精细</option><option value="low">流畅</option></select></label>
+<label>首位完赛后倒计时<select id="limit"><option>15</option><option selected>30</option><option>60</option><option>90</option></select> 秒</label>
+<label>单人电脑对手<select id="bots"><option value="0">无</option><option value="1">1 辆</option><option value="3" selected>3 辆</option></select></label>
+<label>显示性能数据<input type="checkbox" id="stats"></label>
+<div class="row"><button id="back">返回大厅</button><button id="close" class="primary">完成</button></div>
+</div>
+</section>
+<section id="results" hidden>
+<div class="sheet">
+<div class="tag"><b></b> FINISH LINE</div>
+<h2>比赛成绩</h2>
+<div id="podium"></div>
+<table><thead><tr><th>排名</th><th>车手</th><th>完赛时间</th><th>最高时速</th><th>超车</th><th>碰撞</th><th>氮气</th><th>个人最佳</th></tr></thead><tbody></tbody></table>
+<div class="row"><button id="home">返回大厅</button><button id="switch">更换赛道</button><button id="again" class="primary">再来一局 ❯</button></div>
+</div>
+</section>
+<output hidden></output>
+<div id="meter"></div>
+<script type="module" src="main.js"></script>
+</body></html>
